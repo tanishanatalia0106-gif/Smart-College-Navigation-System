@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart College Navigation</title>
+    <!-- Modern Font: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-brand">
+        <h2><span class="icon">🧭</span> Smart Navigation</h2>
+    </div>
+    <div class="nav-controls">
+        <button class="btn btn-outline" onclick="resetApp()">
+            <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg" style="vertical-align: middle; margin-right: 4px;"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg> 
+            Reset
+        </button>
+        <button class="btn btn-dark" onclick="toggleTheme()">
+            <span class="theme-icon">🌙</span> Dark Mode
+        </button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3>Navigation Panel</h3>
+            <p class="subtitle">Plan your campus route efficiently.</p>
+        </div>
+
+        <div class="form-group">
+            <label for="startPoint">Starting Point</label>
+            <div class="select-wrapper">
+                <select id="startPoint">
+                    <option value="">Select starting location</option>
+                    <option>Main Gate</option>
+                    <option>Hostel</option>
+                    <option>Parking Area</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn btn-location" onclick="useLocation()">
+            <span class="icon">📍</span> Use My Location
+        </button>
+
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <div class="select-wrapper">
+                <select id="destination">
+                    <option value="">Select destination</option>
+                    <option value="admin office">Admin Office</option>
+                    <option value="gazebo">Gazebo</option>
+                    <option value="library">Library</option>
+                    <option value="ece lab">ECE Lab</option>
+                    <option value="cse lab">CSE Lab</option>
+                    <option value="auditorium">Auditorium</option>
+                    <option value="sports complex">Sports Complex</option>
+                    <option value="medical center">Medical Center</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-large" onclick="searchLocation()">
+                <span class="icon">🚀</span> Navigate
+            </button>
+            <button class="btn btn-voice btn-large" onclick="playVoice()">
+                <span class="icon">🔊</span> Play Voice Guidance
+            </button>
+        </div>
+
+        <hr class="divider">
+        <button class="btn btn-feedback" onclick="openFeedback()">
+            <span class="icon">💬</span> Leave Feedback
+        </button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <div class="card map-card">
+            <div class="card-header">
+                <h3>📍 Campus Map</h3>
+            </div>
+            <div class="map-container">
+                <iframe id="mapFrame" src=""></iframe>
+            </div>
+        </div>
+
+        <div class="card route-card" id="mapText">
+            <h3>Route Info</h3>
+            <div class="empty-state">
+                <span class="icon">🗺️</span>
+                <p>Select inputs to begin navigation</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FEEDBACK MODAL -->
+<div id="feedbackModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Provide Feedback</h3>
+            <button class="close-btn" onclick="closeFeedback()">×</button>
+        </div>
+        <div class="modal-body">
+            <p style="margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem;">Tell us about your navigation experience.</p>
+            <textarea id="feedbackText" placeholder="Write your feedback here..."></textarea>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" onclick="closeFeedback()">Cancel</button>
+            <button class="btn btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+        </div>
+    </div>
+</div>
+
+<!-- SUCCESS POPUP (Enhanced Full-Screen Overlay) -->
+<div id="successPopup">
+    <div class="success-card">
+        <div class="success-icon-wrapper">
+            <span class="success-checkmark">✔</span>
+        </div>
+        <h2>Feedback Submitted Successfully</h2>
+        <p>Thank you for your response!</p>
+        <button class="btn btn-primary" onclick="document.getElementById('successPopup').style.display='none'">Continue</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>ss
